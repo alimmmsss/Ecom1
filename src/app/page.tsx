@@ -22,7 +22,7 @@ const categoryImages: Record<string, string> = {
 async function getProducts() {
   try {
     // Fetch new arrivals
-    const newArrivals = await db.query.products.findMany({
+    const newArrivalsData = await db.query.products.findMany({
       where: eq(products.isActive, true),
       with: {
         category: true,
@@ -33,7 +33,7 @@ async function getProducts() {
     });
 
     // Fetch best sellers
-    const bestSellers = await db.query.products.findMany({
+    const bestSellersData = await db.query.products.findMany({
       where: eq(products.isActive, true),
       with: {
         category: true,
@@ -45,6 +45,47 @@ async function getProducts() {
 
     // Fetch categories
     const categories = await db.query.categories.findMany();
+
+    // Transform products for ProductCard compatibility
+    const newArrivals = newArrivalsData.map((p) => ({
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      basePrice: p.basePrice,
+      discountPrice: p.discountPrice,
+      images: (p.images as string[]) || [],
+      category: p.category,
+      variants: p.variants.map((v) => ({
+        id: v.id,
+        size: v.size,
+        color: v.color,
+        colorHex: v.colorHex || undefined,
+        stockCount: v.stockCount,
+      })),
+      isNewArrival: p.isNewArrival,
+      isBestSeller: p.isBestSeller,
+      description: p.description || undefined,
+    }));
+
+    const bestSellers = bestSellersData.map((p) => ({
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      basePrice: p.basePrice,
+      discountPrice: p.discountPrice,
+      images: (p.images as string[]) || [],
+      category: p.category,
+      variants: p.variants.map((v) => ({
+        id: v.id,
+        size: v.size,
+        color: v.color,
+        colorHex: v.colorHex || undefined,
+        stockCount: v.stockCount,
+      })),
+      isNewArrival: p.isNewArrival,
+      isBestSeller: p.isBestSeller,
+      description: p.description || undefined,
+    }));
 
     return { newArrivals, bestSellers, categories };
   } catch (error) {

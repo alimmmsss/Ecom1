@@ -263,7 +263,7 @@ export function ProductFilters({
                             Filters
                         </Button>
                     </SheetTrigger>
-                    <SheetContent side="left" className="w-80">
+                    <SheetContent side="left" className="w-full max-w-xs">
                         <SheetHeader>
                             <SheetTitle>Filters</SheetTitle>
                         </SheetHeader>

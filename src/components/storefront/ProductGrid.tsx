@@ -174,14 +174,16 @@ export function ProductGrid({
 
             <div className="flex gap-8">
                 {/* Filters Sidebar */}
-                <ProductFilters
-                    filters={[]}
-                    selectedFilters={selectedFilters}
-                    priceRange={priceRange}
-                    onFilterChange={handleFilterChange}
-                    onPriceChange={handlePriceChange}
-                    onClearAll={handleClearAllFilters}
-                />
+                <div className="hidden lg:block">
+                    <ProductFilters
+                        filters={[]}
+                        selectedFilters={selectedFilters}
+                        priceRange={priceRange}
+                        onFilterChange={handleFilterChange}
+                        onPriceChange={handlePriceChange}
+                        onClearAll={handleClearAllFilters}
+                    />
+                </div>
 
                 {/* Products Section */}
                 <div className="flex-1">
@@ -204,7 +206,7 @@ export function ProductGrid({
                         <div className="flex items-center gap-4">
                             {/* Sort */}
                             <Select value={sortBy} onValueChange={handleSortChange}>
-                                <SelectTrigger className="w-[180px]">
+                                <SelectTrigger className="w-[140px] md:w-[180px]">
                                     <SelectValue placeholder="Sort by" />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -275,9 +277,9 @@ export function ProductGrid({
                     {isLoading ? (
                         <div
                             className={cn(
-                                "grid gap-6",
+                                "grid gap-4 md:gap-6",
                                 viewMode === "grid"
-                                    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                                    ? "grid-cols-2 lg:grid-cols-3"
                                     : "grid-cols-1"
                             )}
                         >
@@ -299,9 +301,9 @@ export function ProductGrid({
                     ) : (
                         <div
                             className={cn(
-                                "grid gap-6",
+                                "grid gap-4 md:gap-6",
                                 viewMode === "grid"
-                                    ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                                    ? "grid-cols-2 lg:grid-cols-3"
                                     : "grid-cols-1"
                             )}
                         >

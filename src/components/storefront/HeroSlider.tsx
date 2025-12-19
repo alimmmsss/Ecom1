@@ -96,7 +96,7 @@ export function HeroSlider({
 
     return (
         <section
-            className="relative h-[60vh] md:h-[80vh] lg:h-[90vh] overflow-hidden"
+            className="relative h-[60vh] min-h-[500px] md:h-[80vh] lg:h-[90vh] overflow-hidden"
             onMouseEnter={() => setIsAutoPlaying(false)}
             onMouseLeave={() => setIsAutoPlaying(true)}
         >

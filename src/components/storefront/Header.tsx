@@ -248,7 +248,7 @@ export function Header() {
                 />
                 <div
                     className={cn(
-                        "absolute left-0 top-0 h-full w-80 bg-white shadow-xl transition-transform duration-300",
+                        "absolute left-0 top-0 h-full w-full max-w-xs bg-white shadow-xl transition-transform duration-300",
                         isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
                     )}
                 >

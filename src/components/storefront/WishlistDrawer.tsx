@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { X, Heart, ShoppingCart, Trash2 } from "lucide-react";
@@ -17,6 +18,13 @@ import {
 export function WishlistDrawer() {
     const { items, isOpen, closeWishlist, removeItem } = useWishlistStore();
     const { addItem: addToCart, openCart } = useCartStore();
+    const [isMounted, setIsMounted] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    if (!isMounted) return null;
 
     const handleMoveToCart = (item: typeof items[0]) => {
         // Add to cart with default variant

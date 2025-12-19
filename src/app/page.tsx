@@ -183,7 +183,7 @@ export default async function HomePage() {
             </Button>
           </div>
           {newArrivals.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {newArrivals.map((product) => (
                 <ProductCard key={product.id} {...product} />
               ))}
@@ -239,7 +239,7 @@ export default async function HomePage() {
             </Button>
           </div>
           {bestSellers.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {bestSellers.map((product) => (
                 <ProductCard key={product.id} {...product} />
               ))}

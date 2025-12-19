@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Heart, ShoppingCart, Eye, X, Check } from "lucide-react";
@@ -59,8 +59,13 @@ export function ProductCard({
     const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
     const [selectedSize, setSelectedSize] = useState<string | null>(null);
     const [addedSize, setAddedSize] = useState<string | null>(null);
+    const [isMounted, setIsMounted] = useState(false);
 
-    const isWishlisted = isInWishlist(id);
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    const isWishlisted = isMounted ? isInWishlist(id) : false;
 
     const price = parseFloat(basePrice);
     const salePrice = discountPrice ? parseFloat(discountPrice) : null;
@@ -235,12 +240,12 @@ export function ProductCard({
                 </div>
 
                 {/* Product Info */}
-                <div className="p-4">
+                <div className="p-3 md:p-4">
                     {/* Category */}
                     {category && (
                         <Link
                             href={`/products?category=${category.slug}`}
-                            className="text-xs text-gray-500 hover:text-gray-700 uppercase tracking-wide"
+                            className="text-[10px] md:text-xs text-gray-500 hover:text-gray-700 uppercase tracking-wide"
                         >
                             {category.name}
                         </Link>
@@ -248,7 +253,7 @@ export function ProductCard({
 
                     {/* Product Name */}
                     <Link href={`/products/${slug}`}>
-                        <h3 className="mt-1 font-medium text-gray-900 line-clamp-2 hover:text-gray-700 transition-colors">
+                        <h3 className="mt-1 text-sm md:text-base font-medium text-gray-900 line-clamp-2 hover:text-gray-700 transition-colors">
                             {name}
                         </h3>
                     </Link>
@@ -261,7 +266,7 @@ export function ProductCard({
                                     key={size}
                                     onClick={(e) => handleAddToCartWithSize(size, e)}
                                     className={cn(
-                                        "text-xs px-2 py-1 rounded border transition-all cursor-pointer",
+                                        "text-[10px] md:text-xs px-1.5 py-0.5 md:px-2 md:py-1 rounded border transition-all cursor-pointer",
                                         addedSize === size
                                             ? "bg-green-500 border-green-500 text-white"
                                             : "bg-gray-50 border-gray-200 text-gray-600 hover:bg-black hover:text-white hover:border-black"
@@ -276,7 +281,7 @@ export function ProductCard({
                                 </button>
                             ))}
                             {availableSizes.length > 4 && (
-                                <span className="text-xs px-2 py-1 text-gray-400">
+                                <span className="text-[10px] md:text-xs px-1.5 py-0.5 md:px-2 md:py-1 text-gray-400">
                                     +{availableSizes.length - 4}
                                 </span>
                             )}
@@ -284,18 +289,18 @@ export function ProductCard({
                     )}
 
                     {/* Price */}
-                    <div className="mt-3 flex items-center gap-2">
+                    <div className="mt-2 md:mt-3 flex items-center gap-1.5 md:gap-2">
                         {salePrice ? (
                             <>
-                                <span className="text-lg font-bold text-red-600">
+                                <span className="text-base md:text-lg font-bold text-red-600">
                                     {formatPrice(salePrice)}
                                 </span>
-                                <span className="text-sm text-gray-400 line-through">
+                                <span className="text-xs md:text-sm text-gray-400 line-through">
                                     {formatPrice(price)}
                                 </span>
                             </>
                         ) : (
-                            <span className="text-lg font-bold text-gray-900">
+                            <span className="text-base md:text-lg font-bold text-gray-900">
                                 {formatPrice(price)}
                             </span>
                         )}
